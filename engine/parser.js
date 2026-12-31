@@ -119,6 +119,14 @@
     return { fields, rest };
   }
 
+  // 本文と「余談」を分ける： 「**余談**：」で始まる行から後ろが余談
+  const ASIDE_RE = /^\s*\*\*余談\*\*\s*[:：]\s*/;
+  function splitAside(lines) {
+    const i = lines.findIndex(l => ASIDE_RE.test(l));
+    if (i < 0) return { main: lines, aside: [] };
+    return { main: lines.slice(0, i), aside: [lines[i].replace(ASIDE_RE, ''), ...lines.slice(i + 1)] };
+  }
+
   // フィールド名の別名（日本語・英語のどちらでも書ける）
   const FIELD_ALIASES = {
     id: ['ID', 'id'],
@@ -215,7 +223,9 @@
     };
     const terms = parts.slice(1).map(p => {
       const { fields, rest } = parseFields(p.lines);
-      const descParas = paragraphs(rest);
+      const { main, aside } = splitAside(rest);
+      const descParas = paragraphs(main);
+      const asideParas = paragraphs(aside);
       return {
         id: pick(fields, 'id') || p.title,
         cat: cat.id,
@@ -228,7 +238,8 @@
         vizCap: pick(fields, 'vizCap'),
         refsRaw: splitList(pick(fields, 'refs')),
         descParas,
-        searchText: plainText([p.title, pick(fields, 'en'), pick(fields, 'who'), descParas.join(' ')].join(' ')).toLowerCase(),
+        asideParas,
+        searchText: plainText([p.title, pick(fields, 'en'), pick(fields, 'who'), descParas.join(' '), asideParas.join(' ')].join(' ')).toLowerCase(),
         file: fileName,
       };
     });

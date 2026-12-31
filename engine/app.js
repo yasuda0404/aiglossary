@@ -168,6 +168,9 @@
     const refsHtml = refs.length
       ? `<div class="term-refs"><span class="term-refs-label">関連項目：</span>${refs.map(refButton).join('')}</div>`
       : '';
+    const asideHtml = term.asideParas.length
+      ? `<section class="term-aside"><h3 class="term-aside-label">余談</h3>${paras(term.asideParas, 'term-prose')}</section>`
+      : '';
     const diagram = term.viz ? `<aside class="diagram-card">
         <div class="diagram-header"><span>VISUAL MODEL</span><span>${esc(vizBadgeName(term.viz))}</span></div>
         <div class="diagram-svg-wrap">${renderDiagramSVG(term)}</div>
@@ -177,6 +180,7 @@
       <div>
         ${term.who ? `<div class="term-proposer-box"><strong>提唱者・出典：</strong>${inlineMd(term.who)}</div>` : ''}
         ${paras(term.descParas, 'term-prose')}
+        ${asideHtml}
         ${refsHtml}
       </div>
       ${diagram}

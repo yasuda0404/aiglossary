@@ -7,7 +7,8 @@
   <meta name="design-style" content="carbon">
   <title>用語集</title>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="engine/style.css">
+  <!-- engine/ のファイルを直したら ?v= の数字も変える（古いキャッシュが表示されるのを防ぐため） -->
+  <link rel="stylesheet" href="engine/style.css?v=20261231">
 </head>
 <body>
   <!-- このファイルは表示の枠組みだけです。文章はすべて content/ 以下の Markdown にあります。 -->
@@ -66,7 +67,7 @@
       <section class="toolbar" aria-label="検索・フィルター">
         <div class="toolbar-row">
           <div class="field-group">
-            <label class="field-label" for="search-input">キーワード検索（用語名・英語表記・提唱者・解説文）</label>
+            <label class="field-label" for="search-input">キーワード検索（用語名・英語表記・提唱者・解説文・余談）</label>
             <input id="search-input" type="search" class="input-field" placeholder="例：スケーリング、Tao、グッドハート、ゲーデル、反例">
           </div>
           <div class="field-group compact">
@@ -84,7 +85,7 @@
 
       <div class="results-bar">
         <div class="results-count" id="results-status">読み込み中…</div>
-        <div class="results-count">項目をクリックすると解説と図解がインライン展開します</div>
+        <div class="results-count">項目をクリックすると解説・余談・図解がインライン展開します</div>
       </div>
 
       <div id="glossary-container"></div>
@@ -123,8 +124,8 @@
   </footer>
 
   <!--GLOSSARY_SOURCES-->
-  <script src="engine/parser.js"></script>
-  <script src="engine/diagrams.js"></script>
-  <script src="engine/app.js"></script>
+  <script src="engine/parser.js?v=20261231"></script>
+  <script src="engine/diagrams.js?v=20261231"></script>
+  <script src="engine/app.js?v=20261231"></script>
 </body>
 </html>

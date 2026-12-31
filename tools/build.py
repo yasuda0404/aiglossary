@@ -47,15 +47,15 @@ def main() -> int:
     html = (ROOT / "index.html").read_text(encoding="utf-8")
 
     css = (ROOT / "engine" / "style.css").read_text(encoding="utf-8")
-    html = html.replace('<link rel="stylesheet" href="engine/style.css">',
-                        "<style>\n" + css + "\n</style>")
+    html = re.sub(r'<link rel="stylesheet" href="engine/style\.css(?:\?[^"]*)?">',
+                  lambda _: "<style>\n" + css + "\n</style>", html)
 
     def inline_script(m: re.Match) -> str:
         js = (ROOT / m.group(1)).read_text(encoding="utf-8")
         js = js.replace("</script", "<\\/script")
         return "<script>\n" + js + "\n</script>"
 
-    html = re.sub(r'<script src="(engine/[^"]+)"></script>', inline_script, html)
+    html = re.sub(r'<script src="(engine/[^"?]+)(?:\?[^"]*)?"></script>', inline_script, html)
 
     payload = json.dumps({"site": site_text, "files": files}, ensure_ascii=False)
     payload = payload.replace("</", "<\\/")

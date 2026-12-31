@@ -596,6 +596,26 @@ button, input, select, textarea { font-family: inherit; }
   color: var(--on-surface);
   font-weight: 600;
 }
+.term-aside {
+  max-width: 65ch;
+  margin: 0 0 var(--space-md);
+  padding: var(--space-md);
+  background: var(--surface-container-low);
+  border: var(--rule);
+  border-radius: var(--rounded-lg);
+}
+.term-aside-label {
+  margin: 0 0 var(--space-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--on-surface-variant);
+}
+.term-aside .term-prose {
+  font-size: 0.9rem;
+}
+.term-aside .term-prose:last-child {
+  margin-bottom: 0;
+}
 .term-refs {
   display: flex;
   flex-wrap: wrap;
